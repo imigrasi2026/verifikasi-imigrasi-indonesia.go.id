@@ -4,9 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Kantor Imigrasi Jakarta Timur</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* CSS Reset and Basic Setup */
+        :root {
+            --primary-color: #0a4d8c;
+            --secondary-color: #f0f4f8;
+            --accent-color: #1e88e5;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,25 +29,11 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f7fa;
-            color: #333;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
             line-height: 1.6;
         }
 
-        /* Variables */
-        :root {
-            --primary-color: #0a4d8c;
-            --secondary-color: #e9f0f7;
-            --success-color: #28a745;
-            --warning-color: #ffc107;
-            --danger-color: #dc3545;
-            --light-color: #f8f9fa;
-            --dark-color: #343a40;
-            --border-radius: 8px;
-            --transition: all 0.3s ease;
-        }
-
-        /* Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -45,7 +45,7 @@
             background-color: var(--primary-color);
             color: white;
             padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -68,11 +68,10 @@
 
         .navbar-brand img {
             height: 40px;
-            width: auto;
         }
 
         .navbar-title {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 600;
         }
 
@@ -83,29 +82,12 @@
             padding: 8px 15px;
             border-radius: var(--border-radius);
             cursor: pointer;
+            font-size: 0.9rem;
             transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .btn-logout:hover {
             background-color: rgba(255, 255, 255, 0.3);
-        }
-
-        /* Main Content */
-        main {
-            padding: 20px 0;
-        }
-
-        /* Section Styles */
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         /* Banner Section */
@@ -114,7 +96,7 @@
             margin-bottom: 30px;
             overflow: hidden;
             border-radius: var(--border-radius);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
         }
 
         .banner-container {
@@ -139,18 +121,20 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
             color: white;
             padding: 20px;
         }
 
         .banner-title {
             font-size: 1.5rem;
-            margin-bottom: 10px;
+            font-weight: 600;
+            margin-bottom: 5px;
         }
 
         .banner-description {
-            font-size: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
         }
 
         .banner-controls {
@@ -159,9 +143,8 @@
             width: 100%;
             display: flex;
             justify-content: space-between;
+            padding: 0 15px;
             transform: translateY(-50%);
-            padding: 0 20px;
-            pointer-events: none;
         }
 
         .banner-btn {
@@ -171,11 +154,10 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            pointer-events: all;
             transition: var(--transition);
         }
 
@@ -185,11 +167,11 @@
 
         .banner-indicators {
             position: absolute;
-            bottom: 20px;
+            bottom: 15px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         .indicator {
@@ -211,27 +193,39 @@
             border-radius: var(--border-radius);
             padding: 25px;
             margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            display: flex;
+            justify-content: space-between;
             gap: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .stat-card {
-            background-color: var(--secondary-color);
+            flex: 1;
+            background-color: var(--light-color);
             border-radius: var(--border-radius);
             padding: 20px;
             text-align: center;
+            box-shadow: var(--shadow);
             transition: var(--transition);
         }
 
         .stat-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-hover);
         }
 
         .stat-icon {
@@ -280,7 +274,7 @@
             border-radius: var(--border-radius);
             padding: 25px;
             margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: var(--shadow);
         }
 
         .data-card {
@@ -288,14 +282,15 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px;
-            border: 1px solid #e9ecef;
             border-radius: var(--border-radius);
+            background-color: var(--light-color);
             margin-bottom: 15px;
             transition: var(--transition);
         }
 
         .data-card:hover {
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
         }
 
         .data-info {
@@ -303,37 +298,32 @@
         }
 
         .data-name {
-            font-weight: 600;
             font-size: 1.1rem;
+            font-weight: 600;
             margin-bottom: 5px;
         }
 
         .data-email, .data-nik, .data-office, .data-date {
             font-size: 0.9rem;
-            color: #6c757d;
+            color: #666;
             margin-bottom: 3px;
         }
 
         .data-status {
-            padding: 5px 15px;
+            padding: 6px 12px;
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
             margin-right: 15px;
         }
 
-        .status-pending {
-            background-color: rgba(255, 193, 7, 0.2);
-            color: var(--warning-color);
-        }
-
         .status-completed {
-            background-color: rgba(40, 167, 69, 0.2);
+            background-color: rgba(40, 167, 69, 0.1);
             color: var(--success-color);
         }
 
         .status-failed {
-            background-color: rgba(220, 53, 69, 0.2);
+            background-color: rgba(220, 53, 69, 0.1);
             color: var(--danger-color);
         }
 
@@ -344,13 +334,14 @@
             padding: 8px 15px;
             border-radius: var(--border-radius);
             cursor: pointer;
+            font-size: 0.9rem;
             transition: var(--transition);
             position: relative;
             overflow: hidden;
         }
 
         .btn-action:hover {
-            background-color: #083b6e;
+            background-color: var(--accent-color);
         }
 
         .btn-action.loading {
@@ -359,49 +350,39 @@
         }
 
         .btn-text {
+            display: inline-block;
             transition: opacity 0.3s;
         }
 
         .spinner {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 20px;
-            height: 20px;
-            margin-top: -10px;
-            margin-left: -10px;
+            display: none;
+            width: 16px;
+            height: 16px;
             border: 2px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             border-top-color: white;
             animation: spin 1s ease-in-out infinite;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .btn-action.loading .btn-text {
-            opacity: 0;
+            margin-left: 10px;
         }
 
         .btn-action.loading .spinner {
-            opacity: 1;
+            display: inline-block;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
         /* Footer */
         footer {
-            background-color: var(--primary-color);
+            background-color: var(--dark-color);
             color: white;
-            padding: 20px;
             text-align: center;
-            margin-top: 30px;
+            padding: 20px;
+            font-size: 0.9rem;
         }
 
-        /* Popup Modal */
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -411,41 +392,41 @@
             height: 100%;
             background-color: rgba(0, 0, 0, 0.5);
             z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            overflow-y: auto;
         }
 
         .modal.active {
             display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .modal-content {
             background-color: white;
             border-radius: var(--border-radius);
-            width: 100%;
+            width: 90%;
             max-width: 600px;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            animation: modalFadeIn 0.3s ease;
+            position: relative;
+            animation: modalOpen 0.3s ease;
         }
 
-        @keyframes modalFadeIn {
+        @keyframes modalOpen {
             from {
                 opacity: 0;
-                transform: translateY(-30px);
+                transform: scale(0.9);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: scale(1);
             }
         }
 
         .modal-header {
             background-color: var(--danger-color);
             color: white;
-            padding: 15px 20px;
+            padding: 20px;
             border-radius: var(--border-radius) var(--border-radius) 0 0;
             display: flex;
             justify-content: space-between;
@@ -453,7 +434,7 @@
         }
 
         .modal-title {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 600;
         }
 
@@ -463,12 +444,11 @@
             color: white;
             font-size: 1.5rem;
             cursor: pointer;
-            opacity: 0.7;
-            transition: opacity 0.3s;
+            transition: var(--transition);
         }
 
         .modal-close:hover {
-            opacity: 1;
+            transform: scale(1.1);
         }
 
         .modal-body {
@@ -481,26 +461,25 @@
         }
 
         .modal-logo img {
-            height: 80px;
-            width: auto;
+            height: 60px;
         }
 
         .info-section {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .info-title {
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: var(--primary-color);
             font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 5px;
         }
 
         .info-item {
             display: flex;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
+            margin-bottom: 12px;
         }
 
         .info-label {
@@ -890,7 +869,7 @@
                     <div class="info-item">
                         <div class="info-label">Kode Pembayaran:</div>
                         <div class="copy-container">
-                            <div class="info-value" id="paymentCode">0956395600007563865</div>
+                            <div class="info-value" id="paymentCode">910266000003071475</div>
                             <button class="copy-btn" id="copyBtn">
                                 <i class="fas fa-copy"></i>
                                 <span>Salin</span>
